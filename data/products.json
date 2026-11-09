@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1,
+    "name": "Used toothbrush",
+    "price": 5,
+    "description": "It's a used toothbrush found near a trashcan",
+    "stock": 11,
+    "image": "/images/toothbrush.jpeg"
+  },
+  {
+    "id": 2,
+    "name": "Sock",
+    "price": 3,
+    "description": "A sock the other pair is missing",
+    "stock": 36,
+    "image": "/images/sock.png"
+  },
+  {
+    "id": 3,
+    "name": "Old coin",
+    "price": 5,
+    "description": "An old 1 euro coin",
+    "stock": 47,
+    "image": "/images/coin.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Men's underwear",
+    "price": 6,
+    "description": "A men's underwear, used by someone probably",
+    "stock": 61,
+    "image": "/images/men's_underwear.png"
+  },
+  {
+    "id": 5,
+    "name": "Broken umbrella",
+    "price": 4,
+    "description": "Opens only when it doesn't rain",
+    "stock": 7,
+    "image": "/images/umbrella.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Left shoe",
+    "price": 6,
+    "description": "Perfect if you've lost your right foot, or if you are a pirate",
+    "stock": 66,
+    "image": "/images/shoe.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Cracked mug",
+    "price": 2,
+    "description": "Leaks only when you pour liquid into it",
+    "stock": 69,
+    "image": "/images/cracked_mug.png"
+  },
+  {
+    "id": 8,
+    "name": "Bent spoon",
+    "price": 1,
+    "description": "Not magic, just damaged",
+    "stock": 69,
+    "image": "/images/spoon.jpg"
+  },
+  {
+    "id": 9,
+    "name": "Expired coupon",
+    "price": 1,
+    "description": "Worth absolutely nothing, but looks collectible",
+    "stock": 420,
+    "image": "/images/coupon.jpg"
+  },
+  {
+    "id": 10,
+    "name": "Mystery key",
+    "price": 7,
+    "description": "Nobody knows what it unlocks, if anything",
+    "stock": 1,
+    "image": "/images/key.png"
+  },
+  {
+    "id": 11,
+    "name": "Used Password",
+    "price": 95,
+    "description": "Nobody knows who came up with it and what it is for.",
+    "stock": 69,
+    "image": "/images/password.jpg"
+  },
+  {
+    "id": 12,
+    "name": "Weather Stone",
+    "price": 50,
+    "description": "If you put it outside, it tells you something about the current weather.",
+    "stock": 4,
+    "image": "/images/weatherstone.png"
+  },
+  {
+    "id": 13,
+    "name": "Used murder weapon",
+    "price": 69,
+    "description": "Already tested and it works",
+    "stock": 564,
+    "image": "/images/weapon.jpg"
+  },
+  {
+    "id": 14,
+    "name": "Used tea bag",
+    "price": 69,
+    "description": "It still has some taste...",
+    "stock": 1773,
+    "image": "/images/teabag.jpeg"
+  },
+  {
+    "id": 15,
+    "name": "Mystery box",
+    "price": 69,
+    "description": "It could be anything, even a ship",
+    "stock": 6,
+    "image": "/images/box.png"
+  },
+  {
+    "id": 16,
+    "name": "magic missile",
+    "price": 420,
+    "stock": 3,
+    "description": "Spell slots are not included.",
+    "image": "/images/missile.jpg"
+  },
+  {
+    "id": 17,
+    "name": "empty space",
+    "price": 999,
+    "stock": 1,
+    "description": "When you want some distance.",
+    "image": "/images/temporary.png"
+  },
+  {
+    "id": 18,
+    "name": "Positive pregnancy test",
+    "price": 45,
+    "stock": 20,
+    "description": "When you want to surprise your loved ones.",
+    "image": "/images/pregnancy.jpg"
+  },
+  {
+    "id": 19,
+    "name": "The last breath of communism",
+    "price": 999,
+    "stock": 1,
+    "description": "A touch of nostalgia and more.",
+    "image": "/images/breath.jpg"
+  },
+  {
+    "id": 20,
+    "name": "Redeemed steam product key",
+    "price": 60,
+    "stock": 123,
+    "description": "Game tested and approved by gamers",
+    "image": "/images/steam.jpg"
+  },
+  {
+    "id": 21,
+    "name": "Second hand candle",
+    "price": 1,
+    "stock": 17,
+    "description": "When you need aa few seconds of dim light.",
+    "image": "/images/candle.jpg"
+  },
+  {
+    "id": 22,
+    "name": "Overused meme",
+    "price": 67,
+    "stock": 420,
+    "description": "Might still be funny in a few isolated circles.",
+    "image": "/images/meme.jpg"
+  },
+  {
+    "id": 23,
+    "name": "VERY sharpened pencil",
+    "price": 1,
+    "stock": 12,
+    "description": "Somehow the eraser is not chewed. Yet.",
+    "image": "/images/pencil.jpg"
+  },
+  {
+    "id": 24,
+    "name": "Fallen nation",
+    "price": 500,
+    "stock": 8,
+    "description": "When you play the game of thrones, you win or you die.",
+    "image": "/images/temporary.png"
+  },
+  {
+    "id": 25,
+    "name": "Solved crosswords",
+    "price": 13,
+    "stock": 7,
+    "description": "We didn't solve it either. It was grandpa",
+    "image": "/images/crossword.png"
+  },
+  {
+    "id": 26,
+    "name": "Overused Christmas song",
+    "price": 12,
+    "stock": 25,
+    "description": "Everyone knows which one. I won't say it. I do not want to get copyright striked",
+    "image": "/images/christmas.jpg"
+  },
+  {
+    "id": 27,
+    "name": "Second hand cigarette",
+    "price": 2,
+    "stock": 20,
+    "description": "When you want to finish your smoke breaks faster.",
+    "image": "/images/cigarette.jpg"
+  },
+  {
+    "id": 28,
+    "name": "Used batteries",
+    "price": 5,
+    "stock": 15,
+    "description": "Duracell bunny tested and approved.",
+    "image": "/images/battery.jpg"
+  },
+  {
+    "id": 29,
+    "name": "Old light bulb",
+    "price": 5,
+    "stock": 29,
+    "description": "Just use LED, bro.",
+    "image": "/images/bulb.jpg"
+  },
+  {
+    "id": 30,
+    "name": "Used diary",
+    "price": 40,
+    "stock": 5,
+    "description": "There is nothing more entertaining than some good old memories.",
+    "image": "/images/diary.jpg"
+  }
+]

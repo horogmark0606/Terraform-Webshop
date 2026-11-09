@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Product Editor</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <nav>
+      <a href="/">
+        <button>Shop</button>
+      </a>
+      <a href="orders.html">
+        <button>Orders</button>
+      </a>
+    </nav>
+    <div class="container">
+      <aside class="sidebar">
+        <h2>Products</h2>
+
+        <ul id="product-list"></ul>
+      </aside>
+
+      <main class="editor">
+        <h2>Product Editor</h2>
+
+        <form id="product-form">
+          <label>Name</label>
+          <input type="text" id="name" />
+
+          <label>Price</label>
+          <input type="number" id="price" />
+
+          <label>Stock</label>
+          <input type="number" id="stock" />
+
+          <label>Description</label>
+          <textarea id="description"></textarea>
+
+          <label for="image">Image path (optional)</label>
+          <input
+            type="text"
+            id="image"
+            placeholder="/images/toothbrush.jpeg"
+            aria-describedby="image-help"
+          />
+          <p id="image-help">Use an image already in the client/images folder.</p>
+          <p id="form-message" role="alert"></p>
+          <img
+            id="image-preview"
+            src=""
+            alt="Preview"
+            style="
+              display: none;
+              width: 100%;
+              max-height: 150px;
+              object-fit: contain;
+              margin-bottom: 1rem;
+            "
+          />
+
+          <div class="buttons">
+            <button type="button" id="save-btn">Save</button>
+            <button type="button" id="delete-btn">Delete</button>
+            <button type="button" id="new-btn">New Product (clear form)</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <script type="module" src="editor.js"></script>
+  </body>
+</html>

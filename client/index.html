@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="/client.js" defer></script>
+  </head>
+  <body>
+    <title>🫷Má(r)kos Place🫸</title>
+    <h1>🫷Má(r)kos Place🫸</h1>
+    <h3 id="total">Total: $0</h3>
+    <h2>Shopping Cart</h2>
+    <a href="editor.html">
+      <button>Editor</button>
+    </a>
+    <a href="orders.html">
+      <button>Orders</button>
+    </a>
+    <div id="cart"></div>
+    <button id="checkoutBtn">Checkout</button>
+
+    <div id="checkout-modal" class="hidden">
+      <div class="checkout-card">
+        <h2>Checkout</h2>
+
+        <label for="customer-name">Name</label>
+        <input id="customer-name" type="text" />
+
+        <label for="customer-email">Email</label>
+        <input id="customer-email" type="email" />
+
+        <label for="customer-address">Address</label>
+        <input id="customer-address" type="text" />
+
+        <button type="button" id="place-order-btn">Place order</button>
+        <button type="button" id="close-checkout-btn">Cancel</button>
+      </div>
+    </div>
+
+    <div id="products"></div>
+
+    <hr />
+  </body>
+</html>

@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "customerName": "Demo Customer",
+    "customerEmail": "demo@example.com",
+    "customerAddress": "Example Street 1",
+    "items": [
+      {
+        "id": 3,
+        "quantity": 5
+      }
+    ]
+  }
+]

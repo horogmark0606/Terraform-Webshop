@@ -1,0 +1,1346 @@
+/* ==========================================================================
+   1. VARIABLES
+   ========================================================================== */
+
+:root {
+  --color-bg: #eef5ff;
+  --color-bg-secondary: #dbeafe;
+  --color-surface: rgba(255, 255, 255, 0.88);
+  --color-surface-solid: #ffffff;
+  --color-surface-hover: #f8fbff;
+
+  --color-primary: #2563eb;
+  --color-primary-light: #3b82f6;
+  --color-primary-dark: #1d4ed8;
+  --color-primary-soft: #dbeafe;
+
+  --color-secondary: #0ea5e9;
+  --color-secondary-dark: #0284c7;
+
+  --color-text: #172554;
+  --color-text-secondary: #475569;
+  --color-text-light: #64748b;
+
+  --color-success: #16a34a;
+  --color-success-soft: #dcfce7;
+
+  --color-warning: #f59e0b;
+  --color-warning-soft: #fef3c7;
+
+  --color-danger: #dc2626;
+  --color-danger-dark: #b91c1c;
+  --color-danger-soft: #fee2e2;
+
+  --color-border: rgba(37, 99, 235, 0.14);
+  --color-border-strong: rgba(37, 99, 235, 0.25);
+
+  --shadow-small: 0 4px 14px rgba(30, 64, 175, 0.08);
+  --shadow-medium: 0 12px 30px rgba(30, 64, 175, 0.13);
+  --shadow-large: 0 24px 60px rgba(30, 64, 175, 0.2);
+  --shadow-button: 0 8px 18px rgba(37, 99, 235, 0.26);
+
+  --radius-small: 8px;
+  --radius-medium: 14px;
+  --radius-large: 22px;
+
+  --transition-fast: 160ms ease;
+  --transition-normal: 280ms ease;
+  --transition-slow: 500ms ease;
+}
+
+/* ==========================================================================
+   2. RESET & BASE
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  padding: 2rem;
+
+  font-family:
+    Inter,
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+
+  color: var(--color-text);
+  line-height: 1.6;
+
+  background:
+    radial-gradient(
+      circle at 10% 15%,
+      rgba(59, 130, 246, 0.22),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(14, 165, 233, 0.18),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 70% 85%,
+      rgba(147, 197, 253, 0.24),
+      transparent 28%
+    ),
+    linear-gradient(
+      135deg,
+      #f8fbff 0%,
+      var(--color-bg) 45%,
+      var(--color-bg-secondary) 100%
+    );
+
+  background-attachment: fixed;
+}
+
+/* Decorative animated background lights */
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+
+  width: 320px;
+  height: 320px;
+
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.35;
+
+  pointer-events: none;
+}
+
+body::before {
+  top: -100px;
+  left: -80px;
+  background: #60a5fa;
+  animation: floatBackgroundOne 11s ease-in-out infinite alternate;
+}
+
+body::after {
+  right: -100px;
+  bottom: -100px;
+  background: #38bdf8;
+  animation: floatBackgroundTwo 13s ease-in-out infinite alternate;
+}
+
+@keyframes floatBackgroundOne {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(70px, 45px) scale(1.16);
+  }
+}
+
+@keyframes floatBackgroundTwo {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(-60px, -55px) scale(1.12);
+  }
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+h1 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  text-align: center;
+  letter-spacing: -0.04em;
+
+  background: linear-gradient(
+    90deg,
+    var(--color-primary-dark),
+    var(--color-secondary)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+
+  animation: fadeDown 650ms ease both;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+
+h3 {
+  margin-bottom: 0.7rem;
+}
+
+p {
+  color: var(--color-text-secondary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin: 2rem 0;
+}
+
+/* ==========================================================================
+   3. GLOBAL ANIMATIONS
+   ========================================================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.24);
+  }
+
+  50% {
+    box-shadow: 0 0 0 9px rgba(37, 99, 235, 0);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-6px);
+  }
+
+  50% {
+    transform: translateX(6px);
+  }
+
+  75% {
+    transform: translateX(-3px);
+  }
+}
+
+/* Optional classes that can be added with classList */
+
+.fade-in {
+  animation: fadeIn 400ms ease both;
+}
+
+.fade-up {
+  animation: fadeUp 450ms ease both;
+}
+
+.pop-in {
+  animation: popIn 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.shake {
+  animation: shake 350ms ease;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   4. BUTTONS
+   ========================================================================== */
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+
+  min-height: 42px;
+  padding: 0.65rem 1.1rem;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+
+  color: #ffffff;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-light),
+    var(--color-primary-dark)
+  );
+
+  box-shadow: var(--shadow-button);
+  cursor: pointer;
+
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    filter var(--transition-fast),
+    background var(--transition-fast);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.32);
+  filter: brightness(1.06);
+}
+
+button:active {
+  transform: translateY(0) scale(0.97);
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(59, 130, 246, 0.3);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  filter: grayscale(0.3);
+}
+
+/* ==========================================================================
+   5. NAVIGATION
+   ========================================================================== */
+
+nav {
+  position: sticky;
+  top: 1rem;
+  z-index: 50;
+
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+
+  width: fit-content;
+  margin: 0 auto 2rem;
+  padding: 0.65rem;
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow: var(--shadow-medium);
+  animation: fadeDown 500ms ease both;
+}
+
+nav a {
+  display: flex;
+}
+
+nav button {
+  border-radius: 999px;
+  box-shadow: none;
+  background: transparent;
+  color: var(--color-primary-dark);
+}
+
+nav button:hover {
+  color: white;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-light),
+    var(--color-primary-dark)
+  );
+}
+
+/* ==========================================================================
+   6. SHOP PAGE
+   ========================================================================== */
+
+body > h2,
+body > h3,
+body > #cart,
+body > #checkoutBtn,
+body > #products,
+body > a {
+  animation: fadeUp 550ms ease both;
+}
+
+#total {
+  width: fit-content;
+  margin: 0 auto 1rem;
+  padding: 0.55rem 1rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+
+  color: var(--color-primary-dark);
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: var(--shadow-small);
+  backdrop-filter: blur(10px);
+}
+
+body > h2 {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+body > a {
+  display: inline-block;
+  margin-right: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+/* Shopping cart */
+
+#cart {
+  width: 100%;
+  min-height: 85px;
+  margin: 0 auto 1rem;
+  padding: 1rem 1.25rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+
+  background: var(--color-surface);
+  backdrop-filter: blur(15px);
+
+  box-shadow: var(--shadow-medium);
+}
+
+#cart:empty::after {
+  content: "Your cart is currently empty.";
+  display: block;
+  padding: 0.8rem;
+  color: var(--color-text-light);
+  text-align: center;
+  font-style: italic;
+}
+
+#cart p {
+  display: grid;
+  grid-template-columns: 42px minmax(130px, 1fr) auto 42px;
+  align-items: center;
+  gap: 0.75rem;
+
+  padding: 0.8rem 0;
+
+  border-bottom: 1px dashed var(--color-border-strong);
+
+  animation: fadeIn 300ms ease both;
+}
+
+#cart p:last-child {
+  border-bottom: 0;
+}
+
+#cart button {
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+#cart button:first-child {
+  color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+#cart button:first-child:hover {
+  color: white;
+  background: var(--color-danger);
+}
+
+#cart button:last-child {
+  color: var(--color-primary-dark);
+  background: var(--color-primary-soft);
+}
+
+#cart button:last-child:hover {
+  color: white;
+  background: var(--color-primary);
+}
+
+#checkoutBtn {
+  display: flex;
+  width: min(100%, 520px);
+  margin: 0 auto 2.5rem;
+  padding: 0.9rem 1.4rem;
+
+  border-radius: 999px;
+
+  background: linear-gradient(
+    135deg,
+    var(--color-secondary),
+    var(--color-primary-dark)
+  );
+
+  animation:
+    fadeUp 550ms ease both,
+    pulseSoft 2.4s ease-in-out infinite;
+}
+
+/* Product grid */
+
+#products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 1.5rem;
+
+  width: 100%;
+  margin: 1rem auto 3rem;
+}
+
+#products > div {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 100%;
+  padding: 1.25rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+
+  background: var(--color-surface);
+  backdrop-filter: blur(15px);
+
+  box-shadow: var(--shadow-small);
+
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal),
+    border-color var(--transition-normal);
+
+  animation: fadeUp 520ms ease both;
+}
+
+#products > div::before {
+  content: "SHOP";
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+
+  padding: 0.28rem 0.65rem;
+
+  border-radius: 999px;
+
+  color: var(--color-primary-dark);
+  background: rgba(219, 234, 254, 0.92);
+
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+#products > div:hover {
+  transform: translateY(-8px);
+  border-color: rgba(37, 99, 235, 0.32);
+  box-shadow: var(--shadow-large);
+}
+
+#products h3 {
+  margin-top: 0.45rem;
+  padding-right: 4rem;
+  font-size: 1.25rem;
+}
+
+#products p {
+  margin-bottom: 0.5rem;
+  color: var(--color-text-secondary);
+}
+
+#products p:nth-of-type(2) {
+  margin-top: auto;
+  color: var(--color-primary-dark);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+#products p:nth-of-type(3) {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.25rem 0.65rem;
+
+  border-radius: 999px;
+
+  color: var(--color-success);
+  background: var(--color-success-soft);
+
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+#products button {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+#products hr {
+  display: none;
+}
+
+.product-img {
+  width: 100%;
+  height: 210px;
+
+  margin-bottom: 1rem;
+
+  border-radius: calc(var(--radius-large) - 5px);
+  object-fit: cover;
+
+  background: linear-gradient(135deg, #dbeafe, #f8fbff);
+
+  transition:
+    transform var(--transition-slow),
+    filter var(--transition-slow);
+}
+
+#products > div:hover .product-img {
+  transform: scale(1.045);
+  filter: saturate(1.08);
+}
+
+/* Optional classes to add from JavaScript */
+
+.low-stock {
+  border-color: rgba(245, 158, 11, 0.55) !important;
+}
+
+.low-stock::after {
+  content: "Low stock";
+  position: absolute;
+  top: 52px;
+  right: 14px;
+
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+
+  color: #92400e;
+  background: var(--color-warning-soft);
+
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.out-of-stock {
+  opacity: 0.68;
+  filter: grayscale(0.25);
+}
+
+.out-of-stock::after {
+  content: "Out of stock";
+  position: absolute;
+  top: 52px;
+  right: 14px;
+
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+
+  color: var(--color-danger-dark);
+  background: var(--color-danger-soft);
+
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   7. CHECKOUT MODAL
+   ========================================================================== */
+
+#checkout-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: grid;
+  place-items: center;
+
+  padding: 1.25rem;
+
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  animation: fadeIn 230ms ease both;
+}
+
+.checkout-card {
+  position: relative;
+
+  width: min(100%, 500px);
+  max-height: 92vh;
+  overflow-y: auto;
+
+  padding: 2rem;
+
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: var(--radius-large);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.98),
+      rgba(239, 246, 255, 0.96)
+    );
+
+  box-shadow: var(--shadow-large);
+
+  animation: popIn 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.checkout-card::before {
+  content: "";
+  display: block;
+
+  width: 55px;
+  height: 5px;
+  margin: 0 auto 1.3rem;
+
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--color-secondary),
+    var(--color-primary)
+  );
+}
+
+.checkout-card h2 {
+  text-align: center;
+}
+
+.checkout-card label {
+  display: block;
+  margin: 0.75rem 0 0.35rem;
+
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.checkout-card button {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+#place-order-btn {
+  background: linear-gradient(
+    135deg,
+    var(--color-success),
+    #15803d
+  );
+}
+
+#close-checkout-btn {
+  color: var(--color-danger);
+  background: var(--color-danger-soft);
+  box-shadow: none;
+}
+
+#close-checkout-btn:hover {
+  color: white;
+  background: var(--color-danger);
+}
+
+/* ==========================================================================
+   8. FORMS & INPUTS
+   ========================================================================== */
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-small);
+
+  color: var(--color-text);
+  background: rgba(248, 251, 255, 0.95);
+
+  font: inherit;
+  font-size: 0.95rem;
+
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+input:hover,
+textarea:hover {
+  border-color: rgba(37, 99, 235, 0.4);
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+
+  border-color: var(--color-primary-light);
+  background: white;
+
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.14);
+  transform: translateY(-1px);
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+::placeholder {
+  color: #94a3b8;
+}
+
+/* ==========================================================================
+   9. EDITOR PAGE
+   ========================================================================== */
+
+.container {
+  display: grid;
+  grid-template-columns: minmax(230px, 300px) minmax(0, 1fr);
+  gap: 1.5rem;
+
+  width: min(100%, 1150px);
+  margin: 0 auto;
+  padding: 1.5rem;
+
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: var(--radius-large);
+
+  background: var(--color-surface);
+  backdrop-filter: blur(18px);
+
+  box-shadow: var(--shadow-large);
+
+  animation: fadeUp 600ms ease both;
+}
+
+.sidebar {
+  padding: 1.25rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+
+  background: linear-gradient(
+    160deg,
+    rgba(239, 246, 255, 0.95),
+    rgba(219, 234, 254, 0.72)
+  );
+}
+
+.sidebar h2 {
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+#product-list {
+  max-height: 65vh;
+  overflow-y: auto;
+
+  padding-right: 0.35rem;
+
+  list-style: none;
+}
+
+#product-list::-webkit-scrollbar,
+.checkout-card::-webkit-scrollbar {
+  width: 8px;
+}
+
+#product-list::-webkit-scrollbar-thumb,
+.checkout-card::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.24);
+}
+
+#product-list li {
+  position: relative;
+
+  margin-bottom: 0.55rem;
+  padding: 0.75rem 0.9rem;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+
+  color: var(--color-text-secondary);
+  background: rgba(255, 255, 255, 0.76);
+
+  font-weight: 650;
+  cursor: pointer;
+
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    color var(--transition-fast);
+
+  animation: fadeIn 320ms ease both;
+}
+
+#product-list li:hover {
+  transform: translateX(6px);
+
+  border-color: var(--color-border-strong);
+  color: var(--color-primary-dark);
+  background: white;
+}
+
+#product-list li.active,
+#product-list li.selected {
+  color: white;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-light),
+    var(--color-primary-dark)
+  );
+  box-shadow: var(--shadow-button);
+}
+
+.editor {
+  min-width: 0;
+  padding: 1.25rem;
+}
+
+#product-form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+#product-form label {
+  margin-top: 0.45rem;
+
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+#image-help {
+  margin-top: -0.25rem;
+  margin-bottom: 0.5rem;
+
+  color: var(--color-text-light);
+  font-size: 0.8rem;
+}
+
+#form-message {
+  min-height: 24px;
+  margin: 0.25rem 0;
+
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+#form-message.success {
+  padding: 0.6rem 0.8rem;
+
+  border: 1px solid rgba(22, 163, 74, 0.2);
+  border-radius: var(--radius-small);
+
+  color: var(--color-success);
+  background: var(--color-success-soft);
+}
+
+#form-message.error {
+  padding: 0.6rem 0.8rem;
+
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  border-radius: var(--radius-small);
+
+  color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+#image-preview {
+  padding: 0.5rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+
+  background: white;
+  box-shadow: var(--shadow-small);
+
+  animation: fadeIn 300ms ease both;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  margin-top: 1rem;
+}
+
+.buttons button {
+  flex: 1 1 150px;
+}
+
+#save-btn {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-light),
+    var(--color-primary-dark)
+  );
+}
+
+#delete-btn {
+  background: linear-gradient(
+    135deg,
+    #ef4444,
+    var(--color-danger-dark)
+  );
+}
+
+#new-btn {
+  color: var(--color-primary-dark);
+  background: var(--color-primary-soft);
+  box-shadow: none;
+}
+
+#new-btn:hover {
+  color: white;
+  background: var(--color-primary);
+}
+
+/* ==========================================================================
+   10. ORDERS PAGE
+   ========================================================================== */
+
+#orders-list {
+  display: grid;
+  gap: 1rem;
+}
+
+#orders-list:empty::after {
+  content: "No orders have been placed yet.";
+  display: block;
+
+  padding: 2rem;
+
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-medium);
+
+  color: var(--color-text-light);
+  text-align: center;
+  background: rgba(239, 246, 255, 0.7);
+}
+
+/*
+  These rules style direct order elements even if JavaScript creates
+  plain div elements without a class.
+*/
+
+#orders-list > div {
+  position: relative;
+  overflow: hidden;
+
+  padding: 1.25rem 1.4rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+
+  background: rgba(255, 255, 255, 0.88);
+
+  box-shadow: var(--shadow-small);
+
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal),
+    border-color var(--transition-normal);
+
+  animation: fadeUp 420ms ease both;
+}
+
+#orders-list > div::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 5px;
+  height: 100%;
+
+  background: linear-gradient(
+    180deg,
+    var(--color-secondary),
+    var(--color-primary-dark)
+  );
+}
+
+#orders-list > div:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-medium);
+}
+
+#orders-list h2,
+#orders-list h3 {
+  color: var(--color-primary-dark);
+}
+
+#orders-list ul {
+  margin: 0.7rem 0 0.7rem 1.25rem;
+}
+
+#orders-list li {
+  margin-bottom: 0.3rem;
+  color: var(--color-text-secondary);
+}
+
+#refresh-btn {
+  background: linear-gradient(
+    135deg,
+    var(--color-secondary),
+    var(--color-primary-dark)
+  );
+}
+
+/* Optional order status classes */
+
+.order-pending {
+  border-color: rgba(245, 158, 11, 0.35) !important;
+}
+
+.order-completed {
+  border-color: rgba(22, 163, 74, 0.35) !important;
+}
+
+.order-cancelled {
+  border-color: rgba(220, 38, 38, 0.35) !important;
+}
+
+/* ==========================================================================
+   11. OPTIONAL TOAST NOTIFICATION
+   Add a .toast element with JavaScript when needed.
+   ========================================================================== */
+
+.toast {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 2000;
+
+  max-width: min(360px, calc(100vw - 2.5rem));
+  padding: 0.9rem 1.15rem;
+
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: var(--radius-medium);
+
+  color: white;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-light),
+    var(--color-primary-dark)
+  );
+
+  box-shadow: var(--shadow-large);
+
+  font-weight: 700;
+
+  animation: toastIn 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.toast.success {
+  background: linear-gradient(135deg, #22c55e, #15803d);
+}
+
+.toast.error {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+}
+
+.toast.hide {
+  animation: toastOut 280ms ease forwards;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(35px) translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+}
+
+@keyframes toastOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+/* ==========================================================================
+   12. RESPONSIVE DESIGN
+   ========================================================================== */
+
+@media (max-width: 850px) {
+  body {
+    padding: 1.25rem;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    max-height: 350px;
+  }
+
+  #product-list {
+    max-height: 250px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 0.8rem;
+  }
+
+  nav {
+    position: static;
+    width: 100%;
+    flex-wrap: wrap;
+
+    border-radius: var(--radius-medium);
+  }
+
+  nav a {
+    flex: 1;
+  }
+
+  nav button {
+    width: 100%;
+  }
+
+  body > a {
+    display: block;
+    margin-right: 0;
+  }
+
+  body > a button {
+    width: 100%;
+  }
+
+  #products {
+    grid-template-columns: 1fr;
+  }
+
+  #cart p {
+    grid-template-columns: 38px minmax(90px, 1fr) auto 38px;
+    gap: 0.45rem;
+
+    font-size: 0.88rem;
+  }
+
+  .container,
+  .sidebar,
+  .editor,
+  .checkout-card {
+    padding: 1rem;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .buttons button {
+    width: 100%;
+    flex-basis: auto;
+  }
+}
+
+/* ==========================================================================
+   13. ACCESSIBILITY
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}  margin-bottom: 0.75rem;
+  background-color: var(--bg-color);
+}
+.hidden {
+  display: none;
+}
